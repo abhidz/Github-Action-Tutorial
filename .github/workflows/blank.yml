@@ -1,0 +1,10 @@
+name: First-Workflow # name of workflow
+on: workflow_dispatch # Pipeline will be trigerred manually now
+jobs:
+  first-job:   # any name can be given here
+     runs-on: ubuntu-latest  # runner/env on which job will execute,the machines—virtual or physical—that execute jobs defined in GitHub Actions workflows
+     steps:
+       - name: Print Greeting
+         run: echo "Hello, World"
+       - name: Print Goodbye
+         run: echo "GoodBye"
