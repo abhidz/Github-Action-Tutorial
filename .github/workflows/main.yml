@@ -15,9 +15,9 @@ jobs:
           with:
              dotnet-version: 8.0.x
         - name: Restore
-          run: dotnet restore
+          run: dotnet restore CalculatorApp.Tests.csproj
         - name: Build App
-          run: dotnet build --no-restore
+          run: dotnet build CalculatorApp.Tests.csproj --no-restore
         - name: Test App
-          run: dotnet run --no-build --verbosity normal
+          run: dotnet test CalculatorApp.Tests.csproj --no-build --verbosity normal
         
