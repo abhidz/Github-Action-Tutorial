@@ -20,4 +20,8 @@ jobs:
           run: dotnet build CalculatorApp.Tests.csproj --no-restore
         - name: Test App
           run: dotnet test CalculatorApp.Tests.csproj --no-build --verbosity normal
+        - name: Build Docker image
+          run: docker build --tag calculator-app:latest .
+        - name: Run Docker container
+          run: docker run --rm calculator-app:latest
         
