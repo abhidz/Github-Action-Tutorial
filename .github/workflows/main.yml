@@ -2,14 +2,6 @@ name: DotNet Build
 on:
    push: 
     branches: [main]
-    paths-ignore: # Ignore changes to these files and directories when determining whether to trigger the workflow
-    - '.github/workflows/**'
-    - '**.md'
-    - '**.yml'
-    - '**.yaml'
-    - '**.json'
-    - '**.txt'
-    - '**/docs/**'
    pull_request:
       branches:
         - main
@@ -35,9 +27,9 @@ jobs:
         - name: Test App
           run: dotnet test CalculatorApp.Tests.csproj --no-build --verbosity normal
         - name: Upload Test Results
-          uses: actions/upload-artifact@v3
+          uses: actions/upload-artifact@v7
           with:
-             name: test-results
+             name: test-results # This is the name of the artifact that will be uploaded
    Deploy:
       runs-on: ubuntu-latest
       needs: Build # This job will only run if the Build job completes successfully
