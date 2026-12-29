@@ -41,4 +41,8 @@ jobs:
             run: docker build --tag calculator-app:latest .
           - name: Run Docker container
             run: docker run --rm calculator-app:latest
+          - name: Download Test Results
+            uses: actions/download-artifact@v7
+            with:
+               name: test-results # This is the name of the artifact that will be downloaded
         
