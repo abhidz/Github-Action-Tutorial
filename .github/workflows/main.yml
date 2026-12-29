@@ -2,6 +2,14 @@ name: DotNet Build
 on:
    push: 
     branches: [main]
+    paths-ignore: # Ignore changes to these files and directories when determining whether to trigger the workflow
+    - '.github/workflows/**'
+    - '**.md'
+    - '**.yml'
+    - '**.yaml'
+    - '**.json'
+    - '**.txt'
+    - '**/docs/**'
    pull_request:
       branches:
         - main
