@@ -3,7 +3,13 @@ on:
    push: 
     branches: [main]
    pull_request:
-      branches: [main]
+      branches:
+        - main
+        - develop
+        - develop-* #* any character other than slashes, develop-new, develop-this-is-new
+        - feat\**  # ** allows for further slashes like feat\my-branch, feat\my\branch
+      types: [opened, reopened]
+   workflow_dispatch: 
 jobs:
    Build:
      runs-on: ubuntu-latest
