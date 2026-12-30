@@ -1,0 +1,54 @@
+name: DotNet Build
+on:
+   push: 
+    branches: [main]
+   pull_request:
+      branches:
+        - main
+        - develop
+        - develop-* #* any character other than slashes, develop-new, develop-this-is-new
+        - feat\**  # ** allows for further slashes like feat\my-branch, feat\my\branch
+      types: [opened, reopened]
+   workflow_dispatch: 
+env:
+   DOTNET_VERSION: 8.0.x
+jobs:
+   Build:
+     runs-on: ubuntu-latest
+     env:
+        ARTIFACT_NAME: test-results
+     steps:
+        - name: checkout
+          uses: actions/checkout@v4
+        - name: Setup .NET
+          uses: actions/setup-dotnet@v4
+          with:
+             dotnet-version: ${{ env.DOTNET_VERSION }}
+        - name: Restore
+          run: dotnet restore CalculatorApp.Tests.csproj
+        - name: Build App
+          run: dotnet build CalculatorApp.Tests.csproj --no-restore
+        - name: Test App
+          run: dotnet test CalculatorApp.Tests.csproj --no-build --verbosity normal --logger "trx;LogFileName=test-results.trx" --results-directory TestResults
+        - name: Upload Test Results
+          uses: actions/upload-artifact@v7
+          with:
+             name: ${{ env.ARTIFACT_NAME }} # This is the name of the artifact that will be uploaded
+             path: TestResults/*.trx
+   Deploy:
+      runs-on: ubuntu-latest
+      env:
+        ARTIFACT_NAME: test-results
+      needs: Build # This job will only run if the Build job completes successfully
+      steps:
+          - name: Checkout # This step checks out the repository so that the workflow can access the code
+            uses: actions/checkout@v4
+          - name: Build Docker image
+            run: docker build --tag calculator-app:latest .
+          - name: Run Docker container
+            run: docker run --rm calculator-app:latest
+          - name: Download Test Results
+            uses: actions/download-artifact@v7
+            with:
+               name: ${{ env.ARTIFACT_NAME }} # This is the name of the artifact that will be downloaded
+        
